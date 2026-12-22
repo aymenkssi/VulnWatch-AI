@@ -40,6 +40,7 @@ app.py               Interface Streamlit (tableau de bord, serveurs, KEV, CVE NV
 | `build_exposure.py` | Construit la table d'exposition CISA × Defender |
 | `sync_asset_owners.py` | Associe les machines à leurs propriétaires (Defender + Microsoft Graph) |
 | `sync_hexiosec.py` | Synchronise les risques et actifs Hexiosec ASM |
+| `sync_rss.py` | Lit les flux RSS / Atom de l'onglet Veille RSS (fuites de données, versions de logiciels, actualité cyber, CVE) ; automatique toutes les heures |
 | `ai_enrich.py` | Enrichissement IA des CVE exposées |
 | `notify.py` | Notifications et relances e-mail aux propriétaires |
 

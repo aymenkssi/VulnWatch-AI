@@ -41,7 +41,8 @@ JOB_LABELS = {
     "nvd_import_files.py": "Import de fichiers NVD",
     "nvd_cpe_sync.py": "Téléchargement des produits vulnérables NVD",
     "sync_nvd_backfill.py": "Téléchargement historique NVD",
-    "sync_clickup.py": "Migration ClickUp"
+    "sync_clickup.py": "Migration ClickUp",
+    "sync_rss.py": "Synchronisation des flux RSS"
 }
 
 # CISA KEV : toutes les 12 h.
@@ -53,6 +54,9 @@ AUTO_NVD_BATCH_SIZE = 5
 
 # Notifications e-mail (nouvelles CVE + relances).
 AUTO_NOTIFY_INTERVAL_MINUTES = 60
+
+# Flux RSS de l'onglet « Veille RSS » : toutes les heures.
+AUTO_RSS_INTERVAL_MINUTES = 60
 
 # Flux NVD toutes les 2 h : NVD déclare souvent les produits vulnérables
 # quelques heures après la publication. Après un échec, nouvel essai au
@@ -276,6 +280,15 @@ def auto_launch_nvd_backfill_if_needed():
     )
 
 
+def auto_sync_rss_if_needed():
+
+    age = _age("rss_feeds")
+    interval = timedelta(minutes=AUTO_RSS_INTERVAL_MINUTES)
+
+    if age is None or age >= interval:
+        return launch_background_sync("sync_rss.py", interval)
+
+
 def run_due_syncs():
     """Lance toutes les synchros dues. Retourne les clés des tâches lancées."""
 
@@ -286,6 +299,7 @@ def run_due_syncs():
         auto_enrich_nvd_if_needed,
         auto_notify_if_needed,
         auto_sync_nvd_feed_if_needed,
+        auto_sync_rss_if_needed,
         auto_sync_software_inventory_if_needed,
         auto_launch_nvd_backfill_if_needed
     ):
